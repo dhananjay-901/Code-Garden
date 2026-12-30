@@ -45,7 +45,7 @@ def run(args):
 
         elif args.command == "report":
             report = analytics.summary(args.db, month)
-            for c in report["Categories"]:
+            for c in report["categories"]:
                 print(f"{c['category']:<14}₹{c['total']:>10,.2f} {c['percent']:>5}%") 
             print(f"{'TOTAL':<14}₹{report['total']:>10,.2f}") 
 

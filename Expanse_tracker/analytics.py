@@ -3,8 +3,8 @@ from . import db
 def by_category(path, month):
     with db.connect(path) as conn:
         rows = conn.execute(
-            "SELECT category, SUM(amount) AS total FROM expenses"
-            "WHERE substr(spent_on, 1 7) = ?"
+            "SELECT category, SUM(amount) AS total FROM expenses "
+            "WHERE substr(spent_on, 1, 7) = ? "
             "GROUP BY category ORDER BY total DESC, category",
             (month,),
         )
@@ -14,7 +14,7 @@ def by_category(path, month):
 def by_month(path, last=12):
     with db.connect(path) as conn:
         rows = conn.execute(
-            "SELECt substr(spent_on, 1, 7) AS month, SUM(amount) AS total"
+            "SELECT substr(spent_on, 1, 7) AS month, SUM(amount) AS total "
             "FROM expenses GROUP BY month ORDER BY month DESC LIMIT ?",
             (last,),   
         ).fetchall()
@@ -27,7 +27,7 @@ def summary(path, month):
         "month" : month,
         "total": total / 100,
         "categories": [
-            {"Category": c, "total" : p/100, "percent" : round(p*100 / total, 1)}
+            {"category": c, "total": p / 100, "percent": round(p * 100 / total, 1)}
             for c, p in cats
         ],
     }
